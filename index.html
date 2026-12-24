@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MayMay Science — Interactive 3D Quantum Labs (ရင်တွင်းဖြစ်MayMay)</title>
+  <meta name="description" content="Try MayMay & Ko Kyaw's interactive 3D Quantum experiments directly on your phone — no login, works in Myanmar & English." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MayMay Science — Interactive 3D Quantum Labs" />
+  <meta property="og:description" content="Drag the 3D quantum apparatus, make your prediction, and test 50/50 quantum interference directly in your browser (Myanmar & English)." />
+  <meta property="og:image" content="https://koungmyat286-bit.github.io/maymay-science/og-cover.jpg" />
+  <meta property="og:url" content="https://koungmyat286-bit.github.io/maymay-science/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MayMay Science — Interactive 3D Quantum Labs" />
+  <meta name="twitter:description" content="Interactive 3D Quantum Labs by ရင်တွင်းဖြစ်MayMay (Myanmar & English)." />
+  <meta name="twitter:image" content="https://koungmyat286-bit.github.io/maymay-science/og-cover.jpg" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #102447;
+      --muted: #506482;
+      --line: #dae3ee;
+      --blue: #194fdb;
+      --blue-dark: #133eb3;
+      --teal: #0f8b7d;
+      --teal-soft: #e6f7f5;
+      --blue-soft: #edf3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Pyidaungsu", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wrap {
+      width: min(920px, 92%);
+      margin: 0 auto;
+    }
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .brand b { color: var(--blue); }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero {
+      padding: 28px 0 18px;
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(1.65rem, 4.4vw, 2.45rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 660px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 12px 0 36px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(16, 36, 71, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.featured {
+      border: 2px solid var(--blue);
+      box-shadow: 0 10px 28px rgba(25, 79, 219, 0.10);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .tag.live {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.26rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn.primary {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--blue-dark); }
+    .btn.secondary {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #c9dafc;
+    }
+    .btn.secondary:hover { background: #dfeaff; }
+    .note {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    footer {
+      text-align: center;
+      padding: 0 0 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (min-width: 720px) {
+      .grid.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="brand-dot">MM</span>
+        <span>MayMay <b>Science</b></span>
+      </div>
+      <span class="pill">ရင်တွင်းဖြစ်MayMay</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Interactive 3D Quantum Labs • Free Browser Access</div>
+      <h1>မေမေနဲ့ ကိုကျော် — 3D Quantum စမ်းသပ်ခန်းများ</h1>
+      <p class="lead">
+        ဖုန်းထဲမှာတင် တစ်ချက်နှိပ်ပြီး 3D Quantum စမ်းသပ်ချက်တွေကို ကိုယ်တိုင် လှည့်ကြည့်၊ ခန့်မှန်းပြီး စမ်းသပ်နိုင်ပါတယ်။ Account ဖွင့်စရာမလိုပါ။
+        <br />Tap any lab below to drag the 3D apparatus, lock your prediction, and run live quantum experiments — no sign-in required.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card featured">
+        <div class="card-top">
+          <span class="tag live">Latest • Episode 04</span>
+          <span class="tag">50/50 Unread Qubit • 3D Interactive</span>
+        </div>
+        <h2>Quantum 04 — The Unread Qubit (50/50 Path Record Lab)</h2>
+        <p>
+          လမ်းကြောင်းမှတ်တမ်း ရှိနေရုံနဲ့ လူမဖတ်သေးလည်း ဘာကြောင့် 50/50 ဖြစ်သွားတာလဲ? 3D စက်ပစ္စည်းကို လက်နဲ့လှည့်ကြည့်ပြီး Phase နဲ့ Marker Angle တွေကို ကိုယ်တိုင်စမ်းသပ်ပါ။
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="./science/quantum-04/#my">မြန်မာဘာသာဖြင့် စမ်းမယ် (Open in Myanmar)</a>
+          <a class="btn secondary" href="./science/quantum-04/#en">Open in English</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <div class="card-top">
+          <span class="tag">Episode 03</span>
+          <span class="tag">50/50 Ramsey Interference</span>
+        </div>
+        <h2>Quantum 03 — Two Sources, Same Odds</h2>
+        <p>
+          တူညီတဲ့ 50/50 အခြေအနေ နှစ်ခုက ဘာကြောင့် ရလဒ်မတူတာလဲ? Ramsey interference 3D interactive lab.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="./science/quantum-03/">Open Quantum 03 Lab</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="tag">Episode 02</span>
+          <span class="tag">Interactive Lab</span>
+        </div>
+        <h2>Quantum 02 — Quantum Lab</h2>
+        <p>
+          Explore Episode 02's interactive quantum experiment directly in your mobile browser.
+        </p>
+        <div class="actions">
+          <a class="btn secondary" href="./science/quantum-02/">Open Quantum 02 Lab</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="note">
+      <strong>Tip for Facebook / TikTok mobile viewers:</strong> Works directly inside your phone browser — if an in-app viewer feels cramped, tap <strong>"Open in Chrome / Safari / Samsung Internet"</strong> for full-screen 3D touch controls.
+    </div>
+  </main>
+
+  <footer>
+    MayMay Science • ရင်တွင်းဖြစ်MayMay (`အလွဲအမှားများ`)
+  </footer>
+</body>
+</html>
